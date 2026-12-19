@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Puzzle</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f5f5;
+            padding: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Puzzle!</h1>
+    <p>Can you solve it?</p>
+</body>
+</html>
