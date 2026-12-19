@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -12,21 +13,42 @@
             font-family: 'Poppins', sans-serif;
             text-align: center;
             font-size: 150%;
-
             min-height: 100vh;
             margin: 0;
-
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
         }
 
+        .screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            padding: 20px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        input {
+            padding: 14px;
+            border: 2px solid #000000;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            text-align: center;
+            width: 220px;
+            outline: none;
+        }
+
         button {
             background: #000000;
             color: #FFFFFF;
             border-radius: 14px;
-            padding: 16px;
+            padding: 16px 28px;
             border: none;
             cursor: pointer;
             font-size: 16px;
@@ -37,13 +59,61 @@
             background: #FFFFFF;
             color: #000000;
         }
+
+        #error {
+            color: #B91C1C;
+            font-size: 16px;
+        }
     </style>
 </head>
 
 <body>
-    <h1>LetMeTestU</h1>
-    <p>A little puzzle won't hurt. Will it?
-    </p>
-    <button> Ready? Get started! </button>
+
+    <!-- Welcome screen -->
+    <div class="screen" id="welcome">
+        <h1>LetMeTestU</h1>
+        <p>A little puzzle won't hurt. Will it?!</p>
+
+        <form id="answerForm">
+            <input
+                type="text"
+                id="answer"
+                placeholder="Type your answer..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Enter</button>
+        </form>
+
+        <p id="error"></p>
+    </div>
+
+    <!-- Level 1 screen -->
+    <div class="screen" id="level1" hidden>
+        <h1>Level 1</h1>
+        <p>Welcome to the first puzzle!</p>
+    </div>
+
+    <script>
+        const form = document.getElementById("answerForm");
+        const answerInput = document.getElementById("answer");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const answer = answerInput.value.trim().toLowerCase();
+
+            if (answer === "yes") {
+                document.getElementById("welcome").hidden = true;
+                document.getElementById("level1").hidden = false;
+            } else {
+                document.getElementById("error").textContent =
+                    "Not quite! Try again.";
+            }
+        });
+    </script>
+
 </body>
 </html>
+```
