@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html>
 <head>
@@ -103,6 +104,18 @@
     </div>
 
     <script>
+        const params = new URLSearchParams(window.location.search);
+
+        const welcome = document.getElementById("welcome");
+        const level1 = document.getElementById("level1");
+
+        // Check which page should appear
+        if (params.get("level") === "1") {
+            welcome.hidden = true;
+            level1.hidden = false;
+        }
+
+        // Check the answer
         const form = document.getElementById("answerForm");
         const answerInput = document.getElementById("answer");
 
@@ -112,8 +125,7 @@
             const answer = answerInput.value.trim().toLowerCase();
 
             if (answer === "yes") {
-                document.getElementById("welcome").hidden = true;
-                document.getElementById("level1").hidden = false;
+                window.location.href = "?level=1";
             } else {
                 document.getElementById("error").textContent =
                     "What you mean by that? SAY YES.";
@@ -123,3 +135,4 @@
 
 </body>
 </html>
+```
