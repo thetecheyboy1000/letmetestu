@@ -90,12 +90,12 @@
             cursor: wait;
         }
 
-        #error, #cameraError {
+        #error, #cameraError, #puzzleError {
             color: #FFFFFF;
             font-size: 16px;
         }
 
-        #success {
+        #success, #level2Success {
             color: #FFFFFF;
             font-size: 20px;
             font-weight: 700;
@@ -117,11 +117,22 @@
         }
 
         #answerForm,
-        #cameraForm {
+        #cameraForm,
+        #puzzleForm {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
+        }
+
+        .secret-code {
+            background: rgba(0, 0, 0, 0.65);
+            border-radius: 18px;
+            padding: 20px 35px;
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 8px;
+            margin: 10px;
         }
     </style>
 </head>
@@ -205,24 +216,83 @@
             Correct! You solved Level 1!
         </p>
 
+        <button id="continueButton" hidden>
+            Continue to Level 2
+        </button>
+
+    </div>
+
+
+    <!-- LEVEL 2 -->
+    <div class="screen" id="level2" hidden>
+
+        <h1>Level 2</h1>
+
+        <h2>Code Breaker</h2>
+
+        <p class="instructions">
+            You've made it to Level 2!
+            Now it's time to crack a secret code.
+        </p>
+
+        <h2>Secret Message</h2>
+
+        <div class="secret-code">
+            SXCCOH
+        </div>
+
+        <p class="instructions">
+            Every letter has been shifted 3 places forward
+            in the alphabet. Move each letter backward
+            3 places to discover the secret word.
+        </p>
+
+        <form id="puzzleForm">
+
+            <input
+                type="text"
+                id="puzzleAnswer"
+                placeholder="Enter the secret word..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Submit Answer</button>
+
+        </form>
+
+        <p id="puzzleError"></p>
+
+        <p id="level2Success" hidden>
+            Amazing! You solved Level 2!
+        </p>
+
     </div>
 
 
     <script>
 
         // CHECK WHICH SCREEN TO DISPLAY
+
         const params = new URLSearchParams(window.location.search);
 
         const welcome = document.getElementById("welcome");
         const level1 = document.getElementById("level1");
+        const level2 = document.getElementById("level2");
 
         if (params.get("level") === "1") {
             welcome.hidden = true;
             level1.hidden = false;
         }
 
+        if (params.get("level") === "2") {
+            welcome.hidden = true;
+            level2.hidden = false;
+        }
+
 
         // HOME SCREEN ANSWER
+
         const form = document.getElementById("answerForm");
 
         form.addEventListener("submit", function(event) {
@@ -246,6 +316,7 @@
 
 
         // LEVEL 1 ANSWER CHECKING THROUGH CLOUDFLARE
+
         const cameraForm = document.getElementById("cameraForm");
 
         cameraForm.addEventListener("submit", async function(event) {
@@ -269,7 +340,7 @@
             try {
 
                 const response = await fetch(
-                    "https://lemetestu-checker.thetecheyboy1000.workers.dev",
+                    "https://lemetestu-checker.thetecheboy1000.workers.dev",
                     {
                         method: "POST",
 
@@ -294,6 +365,8 @@
                     success.hidden = false;
                     cameraForm.hidden = true;
 
+                    document.getElementById("continueButton").hidden = false;
+
                 } else {
 
                     error.textContent =
@@ -312,6 +385,44 @@
 
                 submitButton.disabled = false;
                 submitButton.textContent = "Submit Answer";
+
+            }
+
+        });
+
+
+        // CONTINUE TO LEVEL 2
+
+        document.getElementById("continueButton").addEventListener("click", function() {
+
+            window.location.href = "?level=2";
+
+        });
+
+
+        // LEVEL 2 SECRET WORD
+
+        document.getElementById("puzzleForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const answer = document
+                .getElementById("puzzleAnswer")
+                .value
+                .trim()
+                .toLowerCase();
+
+            const error = document.getElementById("puzzleError");
+
+            if (answer === "puzzle") {
+
+                document.getElementById("level2Success").hidden = false;
+                document.getElementById("puzzleForm").hidden = true;
+
+            } else {
+
+                error.textContent =
+                    "Not quite! Try shifting the letters backward by 3.";
 
             }
 
