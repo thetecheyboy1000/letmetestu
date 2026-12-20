@@ -12,15 +12,12 @@
             background-position: center;
             background-repeat: no-repeat;
             background-attachment: fixed;
-
             color: #FFFFFF;
             font-family: 'Poppins', sans-serif;
             text-align: center;
             font-size: 150%;
-
             min-height: 100vh;
             margin: 0;
-
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -31,8 +28,11 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 35px;
+            gap: 12px;
             padding: 20px;
+            width: 100%;
+            max-width: 750px;
+            box-sizing: border-box;
         }
 
         [hidden] {
@@ -46,12 +46,13 @@
             font-family: 'Poppins', sans-serif;
             font-size: 16px;
             text-align: center;
-            width: 220px;
+            width: 260px;
+            max-width: 90%;
             outline: none;
             box-sizing: border-box;
         }
 
-        button {
+        button, .download-button {
             background: #FFFFFF;
             color: #000000;
             border-radius: 14px;
@@ -60,9 +61,11 @@
             cursor: pointer;
             font-size: 16px;
             font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            display: inline-block;
         }
 
-        button:hover {
+        button:hover, .download-button:hover {
             background: #000000;
             color: #FFFFFF;
         }
@@ -71,12 +74,32 @@
             color: #FFFFFF;
             font-size: 16px;
         }
+
+        #success {
+            color: #FFFFFF;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .puzzle-image {
+            width: 100%;
+            max-width: 420px;
+            max-height: 480px;
+            object-fit: contain;
+            border-radius: 14px;
+        }
+
+        .instructions {
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 600px;
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- Welcome screen -->
+    <!-- HOME SCREEN -->
     <div class="screen" id="welcome">
         <h1>LetMeTestU</h1>
         <p>A little puzzle won't hurt. Are you ready?</p>
@@ -96,11 +119,62 @@
         <p id="error"></p>
     </div>
 
-    <!-- Level 1 screen -->
+
+    <!-- LEVEL 1 -->
     <div class="screen" id="level1" hidden>
+
         <h1>Level 1</h1>
-        <p>Welcome to the first puzzle!</p>
+
+        <h2>Camera Detective</h2>
+
+        <p class="instructions">
+            Take a good look at this photograph!
+            Your mission is to discover the exact camera
+            that was used to take it.
+        </p>
+
+        <img
+            src="level1.jpg"
+            alt="The Eiffel Tower illuminated at night in Paris"
+            class="puzzle-image"
+        >
+
+        <a
+            href="level1.jpg"
+            download="Eiffel-Tower-Puzzle.jpg"
+            class="download-button"
+        >
+            Download Image
+        </a>
+
+        <p class="instructions">
+            After downloading the image, inspect its
+            properties or information and look through
+            its metadata (EXIF).
+
+            <br><br>
+
+            Find the camera model and type its exact name below.
+            Capitalization does not matter!
+        </p>
+
+        <form id="cameraForm">
+            <input
+                type="text"
+                id="cameraAnswer"
+                placeholder="Enter the camera model..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Submit Answer</button>
+        </form>
+
+        <p id="cameraError"></p>
+        <p id="success" hidden>Correct! You solved Level 1!</p>
+
     </div>
+
 
     <script>
         const params = new URLSearchParams(window.location.search);
@@ -108,26 +182,56 @@
         const welcome = document.getElementById("welcome");
         const level1 = document.getElementById("level1");
 
-        // Check which page should appear
+        // Show the correct screen based on the URL
         if (params.get("level") === "1") {
             welcome.hidden = true;
             level1.hidden = false;
         }
 
-        // Check the answer
+        // HOME SCREEN ANSWER
         const form = document.getElementById("answerForm");
-        const answerInput = document.getElementById("answer");
 
         form.addEventListener("submit", function(event) {
             event.preventDefault();
 
-            const answer = answerInput.value.trim().toLowerCase();
+            const answer = document
+                .getElementById("answer")
+                .value.trim().toLowerCase();
 
             if (answer === "yes") {
                 window.location.href = "?level=1";
             } else {
                 document.getElementById("error").textContent =
                     "What you mean by that? SAY YES.";
+            }
+        });
+
+
+        // LEVEL 1 CAMERA ANSWER
+        const cameraForm = document.getElementById("cameraForm");
+
+        cameraForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const answer = document
+                .getElementById("cameraAnswer")
+                .value
+                .toLowerCase()
+                .replace(/[^a-z0-9]/g, "");
+
+            const acceptedAnswers = [
+                "nikond40x",
+                "d40x",
+                "nikoncorporationnikond40x"
+            ];
+
+            if (acceptedAnswers.includes(answer)) {
+                document.getElementById("cameraError").textContent = "";
+                document.getElementById("success").hidden = false;
+                cameraForm.hidden = true;
+            } else {
+                document.getElementById("cameraError").textContent =
+                    "Not quite! Inspect the image metadata again.";
             }
         });
     </script>
