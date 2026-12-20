@@ -216,10 +216,6 @@
             Correct! You solved Level 1!
         </p>
 
-        <button id="continueButton" hidden>
-            Continue to Level 2
-        </button>
-
     </div>
 
 
@@ -365,7 +361,10 @@
                     success.hidden = false;
                     cameraForm.hidden = true;
 
-                    document.getElementById("continueButton").hidden = false;
+                    // WAIT 1 SECOND, THEN GO TO LEVEL 2
+                    setTimeout(function() {
+                        window.location.href = "?level=2";
+                    }, 1000);
 
                 } else {
 
@@ -387,15 +386,6 @@
                 submitButton.textContent = "Submit Answer";
 
             }
-
-        });
-
-
-        // CONTINUE TO LEVEL 2
-
-        document.getElementById("continueButton").addEventListener("click", function() {
-
-            window.location.href = "?level=2";
 
         });
 
