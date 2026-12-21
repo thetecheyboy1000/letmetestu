@@ -95,12 +95,12 @@
             cursor: wait;
         }
 
-        #error, #cameraError, #puzzleError, #terminalError {
+        #error, #cameraError, #puzzleError, #terminalError, #level4Error {
             color: #FFFFFF;
             font-size: 16px;
         }
 
-        #success, #level2Success, #level3Success {
+        #success, #level2Success, #level3Success, #level4Success {
             color: #FFFFFF;
             font-size: 20px;
             font-weight: 700;
@@ -124,7 +124,8 @@
         #answerForm,
         #cameraForm,
         #puzzleForm,
-        #terminalForm {
+        #terminalForm,
+        #level4Form {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -161,10 +162,6 @@
             margin-top: 10px;
         }
 
-        .next-button {
-            margin-top: 8px;
-        }
-
         @media (max-width: 500px) {
             body {
                 font-size: 120%;
@@ -184,6 +181,9 @@
 </head>
 
 <body>
+
+    <!-- LEVEL 4 SECRET MESSAGE: SOURCE -->
+
 
     <!-- HOME SCREEN -->
     <div class="screen" id="welcome">
@@ -390,6 +390,51 @@
     </div>
 
 
+    <!-- LEVEL 4 -->
+    <div class="screen" id="level4" hidden>
+
+        <h1>Level 4</h1>
+
+        <h2>The Hidden Message</h2>
+
+        <p class="instructions">
+            There's a secret hidden somewhere in this website.
+            Your mission is to find it.
+        </p>
+
+        <p class="instructions">
+            Inspect the website's HTML source code.
+            Look carefully for a hidden message.
+        </p>
+
+        <p class="instructions">
+            Hint: Right-click the page and select
+            "View Page Source".
+        </p>
+
+        <form id="level4Form">
+
+            <input
+                type="text"
+                id="level4Answer"
+                placeholder="Enter the secret word..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Submit Answer</button>
+
+        </form>
+
+        <p id="level4Error"></p>
+
+        <p id="level4Success" hidden>
+            INCREDIBLE! You solved Level 4!
+        </p>
+
+    </div>
+
+
     <script>
 
         // CHECK WHICH SCREEN TO DISPLAY
@@ -400,6 +445,7 @@
         const level1 = document.getElementById("level1");
         const level2 = document.getElementById("level2");
         const level3 = document.getElementById("level3");
+        const level4 = document.getElementById("level4");
 
         if (params.get("level") === "1") {
             welcome.hidden = true;
@@ -414,6 +460,11 @@
         if (params.get("level") === "3") {
             welcome.hidden = true;
             level3.hidden = false;
+        }
+
+        if (params.get("level") === "4") {
+            welcome.hidden = true;
+            level4.hidden = false;
         }
 
 
@@ -567,10 +618,43 @@
                 document.getElementById("level3Success").hidden = false;
                 document.getElementById("terminalForm").hidden = true;
 
+                setTimeout(function() {
+                    window.location.href = "?level=4";
+                }, 1500);
+
             } else {
 
                 error.textContent =
                     "Not quite! Make sure you ran the command correctly.";
+
+            }
+
+        });
+
+
+        // LEVEL 4 HIDDEN MESSAGE
+
+        document.getElementById("level4Form").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const answer = document
+                .getElementById("level4Answer")
+                .value
+                .trim()
+                .toLowerCase();
+
+            const error = document.getElementById("level4Error");
+
+            if (answer === "source") {
+
+                document.getElementById("level4Success").hidden = false;
+                document.getElementById("level4Form").hidden = true;
+
+            } else {
+
+                error.textContent =
+                    "Not quite! Look more carefully at the page source.";
 
             }
 
