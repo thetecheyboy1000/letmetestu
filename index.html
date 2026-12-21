@@ -95,12 +95,12 @@
             cursor: wait;
         }
 
-        #error, #cameraError, #puzzleError, #terminalError, #level4Error {
+        #error, #cameraError, #puzzleError, #terminalError, #level4Error, #level5Error {
             color: #FFFFFF;
             font-size: 16px;
         }
 
-        #success, #level2Success, #level3Success, #level4Success {
+        #success, #level2Success, #level3Success, #level4Success, #level5Success {
             color: #FFFFFF;
             font-size: 20px;
             font-weight: 700;
@@ -125,7 +125,8 @@
         #cameraForm,
         #puzzleForm,
         #terminalForm,
-        #level4Form {
+        #level4Form,
+        #level5Form {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -432,6 +433,46 @@
     </div>
 
 
+    <!-- LEVEL 5 -->
+    <div class="screen" id="level5" hidden>
+
+        <h1>Level 5</h1>
+
+        <h2>Right in Front of You</h2>
+
+        <p class="instructions">
+            You've made it to Level 5!
+            This time, the answer is hiding in plain sight.
+        </p>
+
+        <p class="instructions">
+            Hint: There are numbers in an address.
+            What are the last 3?
+        </p>
+
+        <form id="level5Form">
+
+            <input
+                type="text"
+                id="level5Answer"
+                placeholder="Enter the 3 digits..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Submit Answer</button>
+
+        </form>
+
+        <p id="level5Error"></p>
+
+        <p id="level5Success" hidden>
+            INCREDIBLE! You solved Level 5!
+        </p>
+
+    </div>
+
+
     <script>
 
         // CHECK WHICH SCREEN TO DISPLAY
@@ -443,6 +484,7 @@
         const level2 = document.getElementById("level2");
         const level3 = document.getElementById("level3");
         const level4 = document.getElementById("level4");
+        const level5 = document.getElementById("level5");
 
         if (params.get("level") === "1") {
             welcome.hidden = true;
@@ -462,6 +504,11 @@
         if (params.get("level") === "4") {
             welcome.hidden = true;
             level4.hidden = false;
+        }
+
+        if (params.get("level") === "5") {
+            welcome.hidden = true;
+            level5.hidden = false;
         }
 
 
@@ -648,10 +695,42 @@
                 document.getElementById("level4Success").hidden = false;
                 document.getElementById("level4Form").hidden = true;
 
+                setTimeout(function() {
+                    window.location.href = "?level=5&address=101";
+                }, 1500);
+
             } else {
 
                 error.textContent =
                     "Not quite! Look more carefully at the page source.";
+
+            }
+
+        });
+
+
+        // LEVEL 5 ADDRESS BAR PUZZLE
+
+        document.getElementById("level5Form").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const answer = document
+                .getElementById("level5Answer")
+                .value
+                .trim();
+
+            const error = document.getElementById("level5Error");
+
+            if (answer === "101") {
+
+                document.getElementById("level5Success").hidden = false;
+                document.getElementById("level5Form").hidden = true;
+
+            } else {
+
+                error.textContent =
+                    "Not quite! Check the address again.";
 
             }
 
